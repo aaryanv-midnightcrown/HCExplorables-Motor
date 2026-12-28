@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How a Violin Makes Sound</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --card: #fcfaf5;
+      --ink: #241c17;
+      --muted: #6e5e53;
+      --wood: #9e4720;
+      --wood-dark: #5c2410;
+      --accent: #c98a2e;
+      --line: #dfd4c3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, #fbf7ef, var(--bg));
+      color: var(--ink);
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      font-weight: normal;
+      letter-spacing: -0.01em;
+    }
+
+    .lede {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(36, 28, 23, 0.06);
+    }
+
+    .violin-frame {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 260px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #efe6d6, #e6dac6);
+      border: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .caption-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #efe6d6;
+      color: var(--ink);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>How a Violin Makes Sound</h1>
+      <p class="lede">
+        a scraping horsehair bow and a hollow wooden box somehow turn into a singing note.
+      </p>
+    </header>
+
+    <section class="stage" aria-label="Violin visual base">
+      <div class="violin-frame">
+        <svg width="540" height="190" viewBox="0 0 540 190" role="img" aria-label="Decorative outline of a violin body and strings">
+          <!-- Body -->
+          <path
+            d="M150 95
+               C150 52, 205 34, 245 56
+               C268 69, 276 80, 295 80
+               C314 80, 326 50, 372 44
+               C430 37, 476 62, 476 95
+               C476 128, 430 153, 372 146
+               C326 140, 314 110, 295 110
+               C276 110, 268 121, 245 134
+               C205 156, 150 138, 150 95 Z"
+            fill="url(#woodGrad)"
+            stroke="#4d1e0d"
+            stroke-width="3"
+          />
+          <!-- Fingerboard -->
+          <rect x="30" y="83" width="295" height="24" rx="4" fill="#2a221e" />
+          <!-- Bridge -->
+          <rect x="392" y="64" width="8" height="62" rx="2" fill="#eadbc2" />
+          <!-- F-holes -->
+          <path d="M352 63 C344 68, 348 80, 354 86" fill="none" stroke="#3b1609" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M352 127 C344 122, 348 110, 354 104" fill="none" stroke="#3b1609" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Strings -->
+          <line x1="45" y1="88" x2="462" y2="88" stroke="#f7f2e7" stroke-width="1.2" />
+          <line x1="45" y1="93" x2="462" y2="93" stroke="#f7f2e7" stroke-width="1.5" />
+          <line x1="45" y1="98" x2="462" y2="98" stroke="#f7f2e7" stroke-width="1.9" />
+          <line x1="45" y1="103" x2="462" y2="103" stroke="#f7f2e7" stroke-width="2.3" />
+
+          <defs>
+            <linearGradient id="woodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#b95829" />
+              <stop offset="55%" stop-color="#943f1a" />
+              <stop offset="100%" stop-color="#612510" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="caption-row">
+        <span>commit 1: static layout and SVG silhouette</span>
+        <span class="pill">controls coming next</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
