@@ -1,2 +1,2 @@
-# HCExplorables-Violin
-A interactive website demo of how a violin makes sound.
+# HCExplorables-Motor
+An interactive website made for HC's Explorables 
