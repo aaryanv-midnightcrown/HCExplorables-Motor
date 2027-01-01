@@ -23,10 +23,33 @@
 
     body {
       margin: 0;
-      padding: 40px 20px;
+      padding: 40px 20px 120px;
       font-family: "Trebuchet MS", system-ui, sans-serif;
       background: radial-gradient(circle at top, #faf8f3, var(--bg));
       color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .field-cursor {
+      position: fixed;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      border: 1px dashed rgba(200, 109, 59, 0.55);
+      background: radial-gradient(circle, rgba(200, 109, 59, 0.14), transparent 70%);
+      z-index: 20;
+      transition: opacity 0.25s ease;
+      opacity: 0;
+    }
+
+    .field-cursor::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(60, 110, 165, 0.35);
     }
 
     .page {
@@ -88,9 +111,70 @@
       border: 1px solid var(--line);
       margin-top: 12px;
     }
+
+    .scroll-band {
+      margin-top: 64px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .band-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      opacity: 0.45;
+      transform: translateY(22px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .band-card.seen {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .band-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .band-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .tradeoffs {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .tradeoffs div {
+      background: #f5f1e8;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .tradeoffs strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    @media (max-width: 660px) {
+      .tradeoffs {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="field-cursor" id="fieldCursor" aria-hidden="true"></div>
+
   <main class="page">
     <header>
       <h1>How Motors Work</h1>
@@ -129,13 +213,11 @@
           <svg width="200" height="190" viewBox="0 0 200 190">
             <circle cx="100" cy="95" r="76" fill="none" stroke="#c8b9a6" stroke-width="1.5" stroke-dasharray="4 5" />
 
-            <!-- outer coils -->
             <rect x="90" y="22" width="20" height="24" rx="5" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
             <rect x="90" y="144" width="20" height="24" rx="5" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
             <rect x="26" y="85" width="24" height="20" rx="5" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
             <rect x="150" y="85" width="24" height="20" rx="5" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
 
-            <!-- inner spinning magnet -->
             <g id="brushlessRotor">
               <path d="M72 95 A28 28 0 0 1 128 95 Z" fill="var(--north)" />
               <path d="M72 95 A28 28 0 0 0 128 95 Z" fill="var(--south)" />
@@ -152,13 +234,11 @@
           <svg width="200" height="190" viewBox="0 0 200 190">
             <circle cx="100" cy="95" r="76" fill="none" stroke="#c8b9a6" stroke-width="1.5" stroke-dasharray="4 5" />
 
-            <!-- ring of coils -->
             <rect x="92" y="22" width="16" height="20" rx="4" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
             <rect x="92" y="148" width="16" height="20" rx="4" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
             <rect x="27" y="87" width="20" height="16" rx="4" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
             <rect x="153" y="87" width="20" height="16" rx="4" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
 
-            <!-- toothed rotor -->
             <g id="stepperRotor">
               <circle cx="100" cy="95" r="24" fill="#5e6570" stroke="#2c313a" stroke-width="2" />
               <rect x="95" y="62" width="10" height="12" rx="2" fill="#5e6570" />
@@ -172,6 +252,82 @@
         <p>instead of spinning freely, the rotor locks to magnetic teeth and jumps one fixed angle at a time.</p>
       </section>
     </div>
+
+    <div class="scroll-band">
+      <section class="band-card">
+        <h2>what actually changes between them</h2>
+        <p>
+          all three rely on the same trick: moving magnets push or pull on coils. the real difference is who is doing the switching and how much friction is in the way.
+        </p>
+        <div class="tradeoffs">
+          <div>
+            <strong>brushed</strong>
+            cheap and easy to wire, brushes wear down
+          </div>
+          <div>
+            <strong>brushless</strong>
+            fast and quiet, needs an esc
+          </div>
+          <div>
+            <strong>stepper</strong>
+            exact angles, heavier for its size
+          </div>
+        </div>
+      </section>
+
+      <section class="band-card">
+        <h2>where you run into them</h2>
+        <p>
+          old toy cars and cheap fans usually use brushed motors. drones, newer frc drivetrains, and power tools lean brushless. 3d printers and camera sliders stick with steppers.
+        </p>
+      </section>
+    </div>
   </main>
+
+  <script>
+    const cursor = document.getElementById("fieldCursor");
+    let targetX = -100;
+    let targetY = -100;
+    let curX = -100;
+    let curY = -100;
+    let active = false;
+
+    window.addEventListener("pointermove", (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!active) {
+        curX = targetX;
+        curY = targetY;
+        active = true;
+      }
+      cursor.style.opacity = "1";
+    });
+
+    window.addEventListener("pointerleave", () => {
+      cursor.style.opacity = "0";
+    });
+
+    const cards = document.querySelectorAll(".band-card");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("seen");
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    cards.forEach((el) => observer.observe(el));
+
+    function tick() {
+      curX += (targetX - curX) * 0.14;
+      curY += (targetY - curY) * 0.14;
+      cursor.style.left = curX + "px";
+      cursor.style.top = curY + "px";
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
 </body>
 </html>
