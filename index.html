@@ -12,6 +12,7 @@
       --muted: #626873;
       --copper: #c86d3b;
       --copper-dark: #7d3b1b;
+      --copper-glow: #f5b041;
       --north: #c94a38;
       --south: #3c6ea5;
       --line: #ddd6c8;
@@ -87,6 +88,8 @@
       border-radius: 16px;
       padding: 20px;
       box-shadow: 0 12px 30px rgba(30, 34, 41, 0.05);
+      display: flex;
+      flex-direction: column;
     }
 
     .card h2 {
@@ -110,6 +113,50 @@
       background: linear-gradient(180deg, #ebe6dc, #e1dbd0);
       border: 1px solid var(--line);
       margin-top: 12px;
+    }
+
+    .controls {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls input[type="range"] {
+      width: 100%;
+      accent-color: var(--copper);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      background: #f5f1e8;
+      color: var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+
+    button:hover {
+      background: #eae3d5;
+    }
+
+    .coil {
+      transition: fill 0.12s ease;
+    }
+
+    .coil.active {
+      fill: var(--copper-glow);
     }
 
     .scroll-band {
@@ -194,7 +241,7 @@
             <text x="39" y="99" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">N</text>
             <text x="161" y="99" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">S</text>
 
-            <g id="brushedRotor">
+            <g id="brushedRotor" transform="rotate(0 100 95)">
               <rect x="66" y="85" width="68" height="20" rx="8" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="2" />
               <circle cx="100" cy="95" r="10" fill="#d9cfc0" stroke="#3a332d" stroke-width="2" />
               <circle cx="100" cy="95" r="4" fill="#3a332d" />
@@ -205,6 +252,10 @@
           </svg>
         </div>
         <p>magnets stay still on the outside while a copper coil spins in the middle. carbon brushes rub a split ring to flip the current.</p>
+        <div class="controls">
+          <label for="brushedSpeed">speed: <span id="brushedVal">0</span></label>
+          <input type="range" id="brushedSpeed" min="-6" max="6" step="1" value="0">
+        </div>
       </section>
 
       <section class="card">
@@ -213,12 +264,12 @@
           <svg width="200" height="190" viewBox="0 0 200 190">
             <circle cx="100" cy="95" r="76" fill="none" stroke="#c8b9a6" stroke-width="1.5" stroke-dasharray="4 5" />
 
-            <rect x="90" y="22" width="20" height="24" rx="5" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
-            <rect x="90" y="144" width="20" height="24" rx="5" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
-            <rect x="26" y="85" width="24" height="20" rx="5" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
-            <rect x="150" y="85" width="24" height="20" rx="5" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
+            <rect id="blCoil0" class="coil" x="90" y="22" width="20" height="24" rx="5" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
+            <rect id="blCoil1" class="coil" x="150" y="85" width="24" height="20" rx="5" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
+            <rect id="blCoil2" class="coil" x="90" y="144" width="20" height="24" rx="5" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
+            <rect id="blCoil3" class="coil" x="26" y="85" width="24" height="20" rx="5" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
 
-            <g id="brushlessRotor">
+            <g id="brushlessRotor" transform="rotate(0 100 95)">
               <path d="M72 95 A28 28 0 0 1 128 95 Z" fill="var(--north)" />
               <path d="M72 95 A28 28 0 0 0 128 95 Z" fill="var(--south)" />
               <circle cx="100" cy="95" r="7" fill="#d9cfc0" stroke="#3a332d" stroke-width="2" />
@@ -226,6 +277,10 @@
           </svg>
         </div>
         <p>flips the brushed design inside out. the coils stay still and the magnet spins, switched by a small controller chip.</p>
+        <div class="controls">
+          <label for="brushlessSpeed">speed: <span id="brushlessVal">0</span></label>
+          <input type="range" id="brushlessSpeed" min="-6" max="6" step="1" value="0">
+        </div>
       </section>
 
       <section class="card">
@@ -234,12 +289,12 @@
           <svg width="200" height="190" viewBox="0 0 200 190">
             <circle cx="100" cy="95" r="76" fill="none" stroke="#c8b9a6" stroke-width="1.5" stroke-dasharray="4 5" />
 
-            <rect x="92" y="22" width="16" height="20" rx="4" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
-            <rect x="92" y="148" width="16" height="20" rx="4" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
-            <rect x="27" y="87" width="20" height="16" rx="4" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
-            <rect x="153" y="87" width="20" height="16" rx="4" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
+            <rect id="stCoil0" class="coil" x="92" y="22" width="16" height="20" rx="4" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
+            <rect id="stCoil1" class="coil" x="153" y="87" width="20" height="16" rx="4" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
+            <rect id="stCoil2" class="coil" x="92" y="148" width="16" height="20" rx="4" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
+            <rect id="stCoil3" class="coil" x="27" y="87" width="20" height="16" rx="4" fill="var(--copper)" stroke="var(--copper-dark)" stroke-width="1.5" />
 
-            <g id="stepperRotor">
+            <g id="stepperRotor" transform="rotate(0 100 95)">
               <circle cx="100" cy="95" r="24" fill="#5e6570" stroke="#2c313a" stroke-width="2" />
               <rect x="95" y="62" width="10" height="12" rx="2" fill="#5e6570" />
               <rect x="95" y="116" width="10" height="12" rx="2" fill="#5e6570" />
@@ -250,6 +305,14 @@
           </svg>
         </div>
         <p>instead of spinning freely, the rotor locks to magnetic teeth and jumps one fixed angle at a time.</p>
+        <div class="controls">
+          <span>angle: <strong id="stepAngle">0°</strong></span>
+          <div class="btn-row">
+            <button id="stepBack">step back</button>
+            <button id="stepFwd">step forward</button>
+            <button id="stepReset">reset</button>
+          </div>
+        </div>
       </section>
     </div>
 
@@ -320,11 +383,89 @@
     );
     cards.forEach((el) => observer.observe(el));
 
+    // brushed dc
+    const brushedRotor = document.getElementById("brushedRotor");
+    const brushedSpeed = document.getElementById("brushedSpeed");
+    const brushedVal = document.getElementById("brushedVal");
+    let brushedAngle = 0;
+
+    brushedSpeed.addEventListener("input", () => {
+      brushedVal.textContent = brushedSpeed.value;
+    });
+
+    // brushless dc
+    const brushlessRotor = document.getElementById("brushlessRotor");
+    const brushlessSpeed = document.getElementById("brushlessSpeed");
+    const brushlessVal = document.getElementById("brushlessVal");
+    const blCoils = [
+      document.getElementById("blCoil0"),
+      document.getElementById("blCoil1"),
+      document.getElementById("blCoil2"),
+      document.getElementById("blCoil3")
+    ];
+    let brushlessAngle = 0;
+
+    brushlessSpeed.addEventListener("input", () => {
+      brushlessVal.textContent = brushlessSpeed.value;
+    });
+
+    // stepper
+    const stepperRotor = document.getElementById("stepperRotor");
+    const stepAngleEl = document.getElementById("stepAngle");
+    const stCoils = [
+      document.getElementById("stCoil0"),
+      document.getElementById("stCoil1"),
+      document.getElementById("stCoil2"),
+      document.getElementById("stCoil3")
+    ];
+    let stepIndex = 0;
+
+    function updateStepper() {
+      const deg = (stepIndex * 90) % 360;
+      const norm = (deg + 360) % 360;
+      stepperRotor.setAttribute("transform", `rotate(${norm} 100 95)`);
+      stepAngleEl.textContent = `${norm}°`;
+      const activeCoil = ((stepIndex % 4) + 4) % 4;
+      stCoils.forEach((c, i) => c.classList.toggle("active", i === activeCoil));
+    }
+
+    document.getElementById("stepFwd").addEventListener("click", () => {
+      stepIndex += 1;
+      updateStepper();
+    });
+    document.getElementById("stepBack").addEventListener("click", () => {
+      stepIndex -= 1;
+      updateStepper();
+    });
+    document.getElementById("stepReset").addEventListener("click", () => {
+      stepIndex = 0;
+      updateStepper();
+    });
+    updateStepper();
+
     function tick() {
       curX += (targetX - curX) * 0.14;
       curY += (targetY - curY) * 0.14;
       cursor.style.left = curX + "px";
       cursor.style.top = curY + "px";
+
+      const bSpeed = Number(brushedSpeed.value);
+      if (bSpeed !== 0) {
+        brushedAngle = (brushedAngle + bSpeed * 1.4) % 360;
+        brushedRotor.setAttribute("transform", `rotate(${brushedAngle} 100 95)`);
+      }
+
+      const blSpeed = Number(brushlessSpeed.value);
+      if (blSpeed !== 0) {
+        brushlessAngle = (brushlessAngle + blSpeed * 1.6) % 360;
+        brushlessRotor.setAttribute("transform", `rotate(${brushlessAngle} 100 95)`);
+        const norm = (brushlessAngle + 360) % 360;
+        const activeCoil = Math.floor(norm / 90) % 4;
+        blCoils.forEach((c, i) => c.classList.toggle("active", i === activeCoil));
+      } else {
+        blCoils.forEach((c) => c.classList.remove("active"));
+      }
+
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
